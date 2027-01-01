@@ -1,3 +1,31 @@
+# The six projects at the top of the README, in order. Pictures live in assets/ (800x450).
+featured:
+  - id: Obedience-Corp/festival
+    title: Festival
+    image: assets/festival.jpg
+    line: One workspace and one plan for all your AI coding agents.
+    tech: Go
+  - id: Obedience-Corp/obey-voice
+    title: Obey Voice
+    image: assets/obey-voice.jpg
+    line: Talk to AI out loud, on your own computer.
+  - id: lancekrogers/claude-code-go
+    title: Claude Code Go SDK
+    image: assets/claude-code-go.jpg
+    line: Run Claude Code from a Go program.
+  - id: lancekrogers/home-manuals-agent
+    title: Home-Manuals Agent
+    image: assets/home-manuals-agent.jpg
+    line: Answers questions from your device manuals and cites the page. Has a 71-question eval suite.
+    tech: Python, LangGraph
+  - id: lancekrogers/peep
+    title: peep
+    image: assets/peep.jpg
+    line: See, hear and read your files without leaving the terminal.
+  - id: lancekrogers/mpc-rs
+    title: mpc-rs
+    image: assets/mpc-rs.jpg
+    line: A touch-screen pad sampler written in Rust.
 excluded:
   - lancekrogers/lancekrogers
   - lancekrogers/nvim-config
@@ -33,6 +61,22 @@ excluded:
   - SwapBlocks/commander
   - SwapBlocks/api_docs
   - lancekrogers/django-geoposition
+  - Blockhead-Consulting/agent-inference
+  - Blockhead-Consulting/cre-risk-router
+  - Blockhead-Consulting/contracts
+  - Blockhead-Consulting/dashboard
+  - Blockhead-Consulting/hiero-plugin
+  - Blockhead-Consulting/agent-defi
+  - Blockhead-Consulting/agent-coordinator
+  - lancekrogers/work-index
+  - lancekrogers/kotlin-example-camp
+  - lancekrogers/kotlin-ktor-realworld-example-app
+  - lancekrogers/go-reddit
+  - lancekrogers/whisper_dictation
+  - Obedience-Corp/obey-releases
+  - Obedience-Corp/transcribe-cpp-builds
+  - Festival-Examples/.github
+  - Festival-Examples/example-camp-hardening-festival
 todo:
   - lancekrogers/festival_ebook_planning
   - Blockhead-Consulting/guild-framework
@@ -300,3 +344,115 @@ catalog:
   lancekrogers/zipdownloader:
     category: devtools
     summary: Python file download utility.
+  lancekrogers/micbridge:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/fresh:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/agent-stream-dbg:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/leverage:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/comfyui-video-skill:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/obey-go-sdk:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/obey-typescript-sdk:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/obey-python-sdk:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/pi-go-sdk:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/muse-spark-go:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/cursor-agent-go:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/vercel-fx-go:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/apple-fm-go:
+    categories:
+      - ai
+      - devtools
+  Obedience-Corp/obey-voice:
+    category: ai
+  Obedience-Corp/obey-voice-python-sdk:
+    category: ai
+  Obedience-Corp/gaze:
+    category: ai
+  Obedience-Corp/audio-cpp-native:
+    category: ai
+  Obedience-Corp/qwen3-tts-native:
+    category: ai
+  lancekrogers/nora:
+    category: ai
+  lancekrogers/home-manuals-agent:
+    category: ai
+  lancekrogers/juno:
+    category: ai
+  lancekrogers/peep:
+    category: devtools
+  lancekrogers/grew:
+    category: devtools
+  lancekrogers/habitat:
+    category: devtools
+  Obedience-Corp/festival-installer:
+    category: devtools
+  Obedience-Corp/marketplace:
+    category: devtools
+  Obedience-Corp/build-util:
+    category: devtools
+  Festival-Examples/codesignal-practice-simulator:
+    category: devtools
+  lancekrogers/mpc-rs:
+    category: music
+  lancekrogers/reelsynth:
+    category: music
+  lancekrogers/term-mpc:
+    category: music
+  lancekrogers/songsmith:
+    category: music
+  lancekrogers/highceiling:
+    category: music
+  lancekrogers/kindle-userspace:
+    category: experiments
+  lancekrogers/kindle-notes-sync:
+    category: experiments
+  lancekrogers/ironwood-intent-escrow:
+    category: blockchain-fintech
+  Obedience-Corp/examples:
+    category: festival-campaigns
+  Festival-Examples/starter-todo-workflow:
+    category: festival-campaigns
+  Festival-Examples/example-campaign:
+    category: festival-campaigns
+  Festival-Examples/research-evidence-map:
+    category: festival-campaigns
+  Festival-Examples/community-tool-library:
+    category: festival-campaigns
+  Festival-Examples/civic-permit-navigator:
+    category: festival-campaigns
+  Festival-Examples/example-campaign-template:
+    category: festival-campaigns
