@@ -59,7 +59,10 @@ type RawFile struct {
 	Repos []github.Repo `yaml:"repos"`
 }
 
-// MergeProjects takes raw repos and curation data, returns catalog-included projects.
+// UnsortedCategory holds new repos that are not in curation.yaml yet.
+const UnsortedCategory = "new"
+
+// MergeProjects takes raw repos and curation data, returns the projects to list.
 func MergeProjects(repos []github.Repo, cur *config.Curation) []Project {
 	var projects []Project
 
@@ -67,7 +70,12 @@ func MergeProjects(repos []github.Repo, cur *config.Curation) []Project {
 		id := r.ID()
 		entry := cur.CatalogEntryFor(id)
 		if entry == nil {
-			continue
+			// A repo nobody has sorted yet still shows up, in its own category.
+			// Forks and repos without a description wait until someone adds them.
+			if cur.ComputeStatus(id) != "unreviewed" || r.IsFork || r.Description == "" {
+				continue
+			}
+			entry = &config.CatalogEntry{Category: UnsortedCategory}
 		}
 
 		p := Project{
@@ -139,7 +147,7 @@ func GroupByCategory(projects []Project, categories map[string]CategoryMeta) []C
 type CategoryMeta struct {
 	Title string
 	Desc  string
-	Blurb string // short phrase for the GitHub profile README table
+	Blurb string // short phrase for the README table
 }
 
 // WriteRawFile writes repos-raw.yaml.

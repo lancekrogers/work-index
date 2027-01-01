@@ -10,8 +10,8 @@ import (
 
 // CatalogEntry is the per-project editorial metadata in curation.yaml.
 type CatalogEntry struct {
-	Category     string   `yaml:"category,omitempty"`     // shorthand for single category
-	Categories   []string `yaml:"categories,omitempty"`   // multiple categories
+	Category     string   `yaml:"category,omitempty"`   // shorthand for single category
+	Categories   []string `yaml:"categories,omitempty"` // multiple categories
 	Summary      string   `yaml:"summary,omitempty"`
 	WhyItMatters string   `yaml:"why_it_matters,omitempty"`
 	Status       string   `yaml:"status,omitempty"`   // active, maintained, complete, archived, experiment
@@ -30,8 +30,18 @@ func (e *CatalogEntry) ResolvedCategories() []string {
 	return nil
 }
 
+// FeaturedProject is one picture card at the top of the README.
+type FeaturedProject struct {
+	ID    string `yaml:"id"`
+	Title string `yaml:"title"`
+	Image string `yaml:"image"`
+	Line  string `yaml:"line"`
+	Tech  string `yaml:"tech,omitempty"` // shown under the line; the repo's main language if empty
+}
+
 // Curation represents the full curation.yaml file.
 type Curation struct {
+	Featured []FeaturedProject        `yaml:"featured"`
 	Excluded []string                 `yaml:"excluded"`
 	Todo     []string                 `yaml:"todo"`
 	Catalog  map[string]*CatalogEntry `yaml:"catalog"`

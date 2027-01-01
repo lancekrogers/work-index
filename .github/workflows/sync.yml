@@ -1,0 +1,31 @@
+name: Update the index
+
+on:
+  schedule:
+    - cron: "40 12 * * 1" # Mondays, 12:40 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: go run ./cmd/workindex sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Save the pages if they changed
+        run: |
+          git add README.md categories
+          git diff --cached --quiet && exit 0
+          git add config/repos-raw.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the index"
+          git push

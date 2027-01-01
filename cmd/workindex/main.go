@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"os/exec"
 	"sort"
 	"strings"
 	"time"
@@ -42,8 +41,6 @@ func main() {
 		err = cmdStatus()
 	case "uncurated":
 		err = cmdUncurated()
-	case "profile":
-		err = cmdProfile()
 	default:
 		usage()
 		os.Exit(1)
@@ -64,8 +61,7 @@ Commands:
   add <id> <cat> [summary]   Add a project to the catalog
   exclude <id>   Exclude a repo from the catalog
   status         Show sync status and counts
-  uncurated      List unreviewed repos
-  profile        Generate GitHub profile README with links to catalog`)
+  uncurated      List repos that are not sorted into a category yet`)
 }
 
 // cmdSync pulls repos from GitHub, writes repos-raw.yaml, and renders categories.
@@ -128,7 +124,7 @@ func cmdSync() error {
 	if err := catalog.RenderCategories(categoriesDir, projects); err != nil {
 		return err
 	}
-	if err := catalog.RenderREADME(readmePath, projects); err != nil {
+	if err := catalog.RenderREADME(readmePath, projects, cur.Featured); err != nil {
 		return err
 	}
 
@@ -157,7 +153,7 @@ func cmdGenerate() error {
 	if err := catalog.RenderCategories(categoriesDir, projects); err != nil {
 		return err
 	}
-	if err := catalog.RenderREADME(readmePath, projects); err != nil {
+	if err := catalog.RenderREADME(readmePath, projects, cur.Featured); err != nil {
 		return err
 	}
 
@@ -284,73 +280,6 @@ func cmdUncurated() error {
 		}
 	}
 	fmt.Printf("\n%d unreviewed repos.\n", count)
-	return nil
-}
-
-// cmdProfile generates a GitHub profile README, writes it to the personal-readme
-// repo, and pushes the change. The personal-readme repo must be a sibling project
-// at ../personal-readme/ (added via `camp project add`).
-func cmdProfile() error {
-	cur, err := config.LoadCuration(curationPath)
-	if err != nil {
-		return err
-	}
-
-	data, err := os.ReadFile(rawPath)
-	if err != nil {
-		return fmt.Errorf("read %s: %w (run 'workindex sync' first)", rawPath, err)
-	}
-
-	var raw catalog.RawFile
-	if err := parseYAML(data, &raw); err != nil {
-		return err
-	}
-
-	projects := catalog.MergeProjects(raw.Repos, cur)
-
-	repoURL := "https://github.com/lancekrogers/work-index"
-
-	// Resolve the personal-readme repo path relative to work-index.
-	profileRepoPath := "../personal-readme/README.md"
-	if len(os.Args) > 2 {
-		profileRepoPath = os.Args[2]
-	}
-
-	if err := catalog.RenderProfile(profileRepoPath, repoURL, projects); err != nil {
-		return err
-	}
-
-	fmt.Printf("Generated profile README (%d projects across categories).\n", len(projects))
-
-	// Commit and push to the personal-readme repo.
-	profileDir := "../personal-readme"
-	if len(os.Args) > 3 {
-		profileDir = os.Args[3]
-	}
-
-	gitAdd := exec.Command("git", "-C", profileDir, "add", "README.md")
-	if out, err := gitAdd.CombinedOutput(); err != nil {
-		return fmt.Errorf("git add: %s: %w", out, err)
-	}
-
-	// Check if there are changes to commit.
-	gitDiff := exec.Command("git", "-C", profileDir, "diff", "--cached", "--quiet")
-	if err := gitDiff.Run(); err == nil {
-		fmt.Println("Profile README unchanged — nothing to push.")
-		return nil
-	}
-
-	gitCommit := exec.Command("git", "-C", profileDir, "commit", "-m", "Sync profile README from work-index catalog")
-	if out, err := gitCommit.CombinedOutput(); err != nil {
-		return fmt.Errorf("git commit: %s: %w", out, err)
-	}
-
-	gitPush := exec.Command("git", "-C", profileDir, "push")
-	if out, err := gitPush.CombinedOutput(); err != nil {
-		return fmt.Errorf("git push: %s: %w", out, err)
-	}
-
-	fmt.Println("Pushed profile README to personal-readme repo.")
 	return nil
 }
 

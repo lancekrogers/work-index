@@ -9,10 +9,9 @@
 build:
     go build -o workindex ./cmd/workindex
 
-# Pull repos from GitHub + render category pages + sync profile README
+# Pull repos from GitHub and rebuild every page (also runs weekly on GitHub)
 sync: build
     ./workindex sync
-    ./workindex profile
 
 # Render category pages from current data (no GitHub fetch)
 generate: build
@@ -34,6 +33,7 @@ status: build
 uncurated: build
     ./workindex uncurated
 
-# Generate GitHub profile README with links to catalog
-profile: build
-    ./workindex profile
+# Run the tests
+test:
+    go vet ./...
+    go test ./...
